@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "specimens": 2,
+    "unique_spectra": 3,
+    "label_conflicts": 0,
+    "duplicate_spectra": 0
+  },
+  "details": {
+    "specimens": [
+      {
+        "collection": "A",
+        "specimen": "1",
+        "materials": [
+          "Quartz"
+        ],
+        "instruments": [
+          "I1",
+          "I2"
+        ],
+        "spectra": 2
+      },
+      {
+        "collection": "B",
+        "specimen": "1",
+        "materials": [
+          "Calcite"
+        ],
+        "instruments": [
+          "I1"
+        ],
+        "spectra": 1
+      }
+    ],
+    "conflicts": [],
+    "duplicates": []
+  }
+}

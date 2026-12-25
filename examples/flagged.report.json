@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "specimens": 2,
+    "unique_spectra": 2,
+    "label_conflicts": 1,
+    "duplicate_spectra": 1
+  },
+  "details": {
+    "specimens": [
+      {
+        "collection": "A",
+        "specimen": "1",
+        "materials": [
+          "Calcite",
+          "Quartz"
+        ],
+        "instruments": [
+          "I1",
+          "I2"
+        ],
+        "spectra": 2
+      },
+      {
+        "collection": "A",
+        "specimen": "2",
+        "materials": [
+          "Quartz"
+        ],
+        "instruments": [
+          "I1"
+        ],
+        "spectra": 1
+      }
+    ],
+    "conflicts": [
+      {
+        "collection": "A",
+        "specimen": "1",
+        "materials": [
+          "Calcite",
+          "Quartz"
+        ],
+        "instruments": [
+          "I1",
+          "I2"
+        ],
+        "spectra": 2
+      }
+    ],
+    "duplicates": [
+      {
+        "collection": "A",
+        "spectrum": "x",
+        "conflicting": true
+      }
+    ]
+  }
+}
