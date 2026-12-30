@@ -68,7 +68,7 @@ specimentracemap examples/flagged.json
 
 ## 工作原理
 
-csv 需要 collection、specimen、spectrum、material、instrument 列。使用 aliases 规范化材料标签，在集合内核对标本与光谱编号。
+按集合与标本编号分组，用显式别名统一材料标签。核对同一标本的材料是否一致，并在集合内检查重复光谱编号及其关联的标本、材料和仪器信息。
 
 ## 集成示例
 
@@ -111,7 +111,7 @@ specimentracemap examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`csv` 使用相对路径，必须包含 `collection`、`specimen`、`spectrum`、`material` 和 `instrument` 五列，身份字段不得缺失或留空。`aliases` 将材料名称精确映射到规范标签。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -147,7 +147,7 @@ specimentracemap [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-仅靠编号和标签不能鉴定材料，也不能证明不同标本等价。
+标识仅在所属集合中比较。仅仪器不同不会引发冲突。工具不能从相似光谱推断两个标本等价，也不能据此鉴定材料。
 
 ## 开发验证
 
