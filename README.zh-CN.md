@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="SpecimenTraceMap · 光谱标本集合、采样身份、标签别名及冲突检查" width="100%">
 
-**光谱标本集合、采样身份、标签别名及冲突检查**
+**核对训练集和测试集的光谱是否来自同一实体标本。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,34 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+[splits.csv](examples/splits.csv) 中，光谱 `x` 和 `y` 的仪器及编号均不同，却来自集合 A 的同一标本 1，分别进入了训练集和测试集。
+
+```bash
+python specimentracemap.py examples/splits.json --json
+```
+
+[输入](examples/splits.json) → [完整报告](examples/splits.report.json)，`REVIEW`，退出码 `1`。
+
+输入
+
+```json
+{"csv":"splits.csv","aliases":{"Qtz":"Quartz"},"split_column":"partition"}
+```
+
+报告中的 `summary`
+
+```json
+{"specimens":2,"unique_spectra":3,"label_conflicts":0,"duplicate_spectra":0,"split_conflicts":1}
+```
+
+## 按什么单位检查划分
+
+将 `split_column` 设为 CSV 中划分列的完整表头，且不得与五个身份字段重名。此时每行都需填写非空划分名。程序去掉首尾空白，按大小写区分划分名，`details.split_conflicts` 对每个跨组的 `(collection, specimen)` 只列一项。
+
+同一划分内允许多台仪器测量同一标本。集合 B 的标本 1 与 A 的标本 1 单独计算。材料别名不会合并标本身份。若实验有意按光谱拆分，可省略此选项。工具无法自动识别使用不同编号的同一实物。
 
 ## 为什么用 SpecimenTraceMap
 

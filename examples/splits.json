@@ -1,0 +1,7 @@
+{
+  "csv": "splits.csv",
+  "aliases": {
+    "Qtz": "Quartz"
+  },
+  "split_column": "partition"
+}

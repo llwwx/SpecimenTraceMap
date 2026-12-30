@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="SpecimenTraceMap · Detect contradictory physical-specimen provenance before spectroscopy analysis." width="100%">
 
-**Detect contradictory physical-specimen provenance before spectroscopy analysis.**
+**Check whether train and test spectra came from the same physical specimen.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,34 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+In [splits.csv](examples/splits.csv), spectra `x` and `y` use different instruments and IDs. Both belong to specimen 1 in collection A, but one is in train and the other in test.
+
+```bash
+python specimentracemap.py examples/splits.json --json
+```
+
+[Input](examples/splits.json) → [Full report](examples/splits.report.json) · `REVIEW` · exit `1`.
+
+Input
+
+```json
+{"csv":"splits.csv","aliases":{"Qtz":"Quartz"},"split_column":"partition"}
+```
+
+Reported `summary`
+
+```json
+{"specimens":2,"unique_spectra":3,"label_conflicts":0,"duplicate_spectra":0,"split_conflicts":1}
+```
+
+## Choose the unit of separation
+
+Set `split_column` to the exact CSV header for the partition, distinct from the five identity columns. Every row must then have a nonblank split. The checker trims surrounding whitespace, compares labels case-sensitively and reports one entry per shared `(collection, specimen)` in `details.split_conflicts`.
+
+Spectra of the same specimen may use different instruments inside a split. Specimen 1 in collection B is independent of specimen 1 in A. Material aliases do not merge specimen identities. Omit the option when a study deliberately splits by spectrum. The tool cannot link one physical object across unrelated IDs.
 
 ## Why SpecimenTraceMap?
 
