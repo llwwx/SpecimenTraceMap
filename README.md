@@ -1,26 +1,29 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="SpecimenTraceMap · Detect contradictory physical-specimen provenance before spectroscopy analysis." width="100%">
-
-**Check whether train and test spectra came from the same physical specimen.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+<img src="assets/banner.svg" alt="SpecimenTraceMap · One specimen, two instruments" width="100%">
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/SpecimenTraceMap/actions/workflows/ci.yml)
 
-[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
-
 </div>
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+**Trace spectra back to collection and specimen IDs to find label conflicts, duplicate spectra and train/test leakage across instruments.**
+
+[Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
+
+## One-minute demo
 
 In [splits.csv](examples/splits.csv), spectra `x` and `y` use different instruments and IDs. Both belong to specimen 1 in collection A, but one is in train and the other in test.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python specimentracemap.py examples/splits.json --json
 ```
 
 [Input](examples/splits.json) → [Full report](examples/splits.report.json) · `REVIEW` · exit `1`.
+
+<details>
+<summary>Inspect the JSON example</summary>
 
 Input
 
@@ -34,6 +37,12 @@ Reported `summary`
 {"specimens":2,"unique_spectra":3,"label_conflicts":0,"duplicate_spectra":0,"split_conflicts":1}
 ```
 
+</details>
+
+<img src="assets/concept.svg" alt="Spectra x and y use different instruments but share specimen A/1. One is in train and the other in test. B/1 is separate." width="100%">
+
+> Review the partition at specimen level. The Qtz alias resolves to Quartz, so this finding concerns the split, not the material label.
+
 ## Choose the unit of separation
 
 Set `split_column` to the exact CSV header for the partition, distinct from the five identity columns. Every row must then have a nonblank split. The checker trims surrounding whitespace, compares labels case-sensitively and reports one entry per shared `(collection, specimen)` in `details.split_conflicts`.
@@ -46,7 +55,9 @@ Spectra of the same specimen may use different instruments inside a split. Speci
 - A spectrum ID repeats.
 - One specimen receives conflicting labels.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · label_conflicts" width="100%">
+## How it works
+
+Read CSV records, group by collection + specimen ID (not spectrum ID), report inconsistent canonical material labels, repeated spectrum IDs and conflicting physical sample metadata; map aliases explicitly.
 
 ## Quick start
 
@@ -64,11 +75,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 specimentracemap examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="SpecimenTraceMap terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Read CSV records, group by collection + specimen ID (not spectrum ID), report inconsistent canonical material labels, repeated spectrum IDs and conflicting physical sample metadata; map aliases explicitly.
+<img src="assets/demo.svg" alt="SpecimenTraceMap terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -150,6 +157,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Does not infer specimen equivalence from similar spectra, or identify material. Instrument variation alone is legal. IDs are collection-scoped.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

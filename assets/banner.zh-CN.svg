@@ -1,27 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="zh-CN">
-<title>SpecimenTraceMap · 光谱标本集合、采样身份、标签别名及冲突检查</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#ffb889" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#ffb889" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#ffb889" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#ffb889" text-anchor="start">遥感与科学数据</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">SpecimenTraceMap</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">光谱标本集合、采样身份、标签别名及冲突检查</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="107" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="241.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">本地命令行</text>
-<rect x="307" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="339.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#ffb889"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">示例对照</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">label_conflicts</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+<title id="title">SpecimenTraceMap</title>
+<desc id="desc">同一件标本，两台仪器</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="350.00" rx="0" fill="#122d31" stroke="none" stroke-width="1" />
+<ellipse cx="939.00" cy="287.00" rx="208.00" ry="37.00" fill="none" stroke="#3a6261" stroke-width="1.15" />
+<ellipse cx="939.00" cy="287.00" rx="191.00" ry="33.00" fill="none" stroke="#416b69" stroke-width="1.15" />
+<ellipse cx="939.00" cy="287.00" rx="174.00" ry="29.00" fill="none" stroke="#487471" stroke-width="1.15" />
+<ellipse cx="939.00" cy="287.00" rx="157.00" ry="25.00" fill="none" stroke="#4f7d79" stroke-width="1.15" />
+<ellipse cx="939.00" cy="287.00" rx="140.00" ry="21.00" fill="none" stroke="#568681" stroke-width="1.15" />
+<ellipse cx="939.00" cy="287.00" rx="123.00" ry="17.00" fill="none" stroke="#5c8f89" stroke-width="1.15" />
+<g transform="translate(936 281) rotate(-37) scale(0.93)">
+<path d="M-44 0 L-44 -143 L-5 -216 L44 -145 V0Z" fill="#8893c0" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-44 -143 L-5 -216 L8 -131 Z" fill="#b6bbf8" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M8 -131 L-5 -216 L44 -145 Z" fill="#707ea0" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M8 -131 L44 -145 V0 H8Z" fill="#52647f" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -16.00 L6.00 -25.00" fill="none" stroke="#a6ade4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -29.00 L6.00 -38.00" fill="none" stroke="#a6ade4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -42.00 L6.00 -51.00" fill="none" stroke="#a6ade4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -55.00 L6.00 -64.00" fill="none" stroke="#a6ade4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -68.00 L6.00 -77.00" fill="none" stroke="#a6ade4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -81.00 L6.00 -90.00" fill="none" stroke="#a6ade4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -94.00 L6.00 -103.00" fill="none" stroke="#a6ade4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(947 286) rotate(33) scale(1.05)">
+<path d="M-44 0 L-44 -143 L-5 -216 L44 -145 V0Z" fill="#73ada4" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-44 -143 L-5 -216 L8 -131 Z" fill="#99dfd1" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M8 -131 L-5 -216 L44 -145 Z" fill="#60918b" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M8 -131 L44 -145 V0 H8Z" fill="#47726f" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -16.00 L6.00 -25.00" fill="none" stroke="#8ccdc1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -29.00 L6.00 -38.00" fill="none" stroke="#8ccdc1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -42.00 L6.00 -51.00" fill="none" stroke="#8ccdc1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -55.00 L6.00 -64.00" fill="none" stroke="#8ccdc1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -68.00 L6.00 -77.00" fill="none" stroke="#8ccdc1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -81.00 L6.00 -90.00" fill="none" stroke="#8ccdc1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -94.00 L6.00 -103.00" fill="none" stroke="#8ccdc1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(910 286) rotate(-6) scale(1.21)">
+<path d="M-44 0 L-44 -143 L-5 -216 L44 -145 V0Z" fill="#b6b39d" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-44 -143 L-5 -216 L8 -131 Z" fill="#f6e7c7" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M8 -131 L-5 -216 L44 -145 Z" fill="#919686" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M8 -131 L44 -145 V0 H8Z" fill="#6b766c" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -16.00 L6.00 -25.00" fill="none" stroke="#dfd4b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -29.00 L6.00 -38.00" fill="none" stroke="#dfd4b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -42.00 L6.00 -51.00" fill="none" stroke="#dfd4b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -55.00 L6.00 -64.00" fill="none" stroke="#dfd4b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -68.00 L6.00 -77.00" fill="none" stroke="#dfd4b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -81.00 L6.00 -90.00" fill="none" stroke="#dfd4b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -94.00 L6.00 -103.00" fill="none" stroke="#dfd4b8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(959 290) rotate(19) scale(0.75)">
+<path d="M-44 0 L-44 -143 L-5 -216 L44 -145 V0Z" fill="#8893c0" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-44 -143 L-5 -216 L8 -131 Z" fill="#b6bbf8" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M8 -131 L-5 -216 L44 -145 Z" fill="#707ea0" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M8 -131 L44 -145 V0 H8Z" fill="#52647f" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -16.00 L6.00 -25.00" fill="none" stroke="#a6ade4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -29.00 L6.00 -38.00" fill="none" stroke="#a6ade4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -42.00 L6.00 -51.00" fill="none" stroke="#a6ade4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -55.00 L6.00 -64.00" fill="none" stroke="#a6ade4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -68.00 L6.00 -77.00" fill="none" stroke="#a6ade4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -81.00 L6.00 -90.00" fill="none" stroke="#a6ade4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -94.00 L6.00 -103.00" fill="none" stroke="#a6ade4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(995 291) rotate(54) scale(0.64)">
+<path d="M-44 0 L-44 -143 L-5 -216 L44 -145 V0Z" fill="#b38954" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-44 -143 L-5 -216 L8 -131 Z" fill="#f2ad62" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M8 -131 L-5 -216 L44 -145 Z" fill="#8f7751" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M8 -131 L44 -145 V0 H8Z" fill="#695f44" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -16.00 L6.00 -25.00" fill="none" stroke="#dca05d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -29.00 L6.00 -38.00" fill="none" stroke="#dca05d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -42.00 L6.00 -51.00" fill="none" stroke="#dca05d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -55.00 L6.00 -64.00" fill="none" stroke="#dca05d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -68.00 L6.00 -77.00" fill="none" stroke="#dca05d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -81.00 L6.00 -90.00" fill="none" stroke="#dca05d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -94.00 L6.00 -103.00" fill="none" stroke="#dca05d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g transform="translate(880 290) rotate(-53) scale(0.61)">
+<path d="M-44 0 L-44 -143 L-5 -216 L44 -145 V0Z" fill="#73ada4" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-44 -143 L-5 -216 L8 -131 Z" fill="#99dfd1" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M8 -131 L-5 -216 L44 -145 Z" fill="#60918b" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M8 -131 L44 -145 V0 H8Z" fill="#47726f" stroke="#122d31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -16.00 L6.00 -25.00" fill="none" stroke="#8ccdc1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -29.00 L6.00 -38.00" fill="none" stroke="#8ccdc1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -42.00 L6.00 -51.00" fill="none" stroke="#8ccdc1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -55.00 L6.00 -64.00" fill="none" stroke="#8ccdc1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -68.00 L6.00 -77.00" fill="none" stroke="#8ccdc1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -81.00 L6.00 -90.00" fill="none" stroke="#8ccdc1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-40.00 -94.00 L6.00 -103.00" fill="none" stroke="#8ccdc1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<path d="M760 283 L805 259 L863 273 L913 257 L995 275 L1067 269 L1101 289 Q938 317 760 283Z" fill="#649a93" stroke="#122d31" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="53.0" y="64.0" fill="#99dfd1" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >光谱库  /  数据划分</text>
+<text x="48.0" y="167.0" fill="#f6e7c7" font-family="Georgia, 'Times New Roman', 'Songti SC', SimSun, 'Noto Serif CJK SC', serif" font-size="70.81" font-weight="700" text-anchor="start" letter-spacing="-2" xml:space="preserve" >SpecimenTraceMap</text>
+<text x="48.0" y="226.0" fill="#f6e7c7" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="35.00" font-weight="520" text-anchor="start" letter-spacing="-0.6" xml:space="preserve" >同一件标本，两台仪器</text>
+<text x="54.0" y="300.0" fill="#f2ad62" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="23.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >A / 1     Qtz   →   Quartz</text>
 </svg>
